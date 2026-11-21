@@ -1,0 +1,14 @@
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Verilator
+obj_dir/
+*.vcd
+*.fst
+
+# Build files
+build/
