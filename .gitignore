@@ -12,3 +12,9 @@ obj_dir/
 
 # Build files
 build/
+
+
+# sim_build
+sim_build/
+results.xml
+
