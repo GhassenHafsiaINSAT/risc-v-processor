@@ -1,9 +1,7 @@
-# Makefile
-
 # defaults
 SIM ?= verilator
 TOPLEVEL_LANG ?= verilog
-EXTRA_ARGS += --trace --trace-structs
+EXTRA_ARGS += --trace --trace-structs -Wno-fatal
 WAVES = 1
 
 VERILOG_SOURCES += $(PWD)/../../src/memory.sv
