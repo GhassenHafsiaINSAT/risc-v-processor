@@ -1,0 +1,26 @@
+# Makefile
+
+# defaults
+SIM ?= verilator
+TOPLEVEL_LANG ?= verilog
+EXTRA_ARGS += --trace --trace-structs
+WAVES = 1
+
+VERILOG_SOURCES += $(PWD)/../../packages/holy_core_pkg.sv
+VERILOG_SOURCES += $(wildcard $(PWD)/../../src/*.sv)
+# use VHDL_SOURCES for VHDL files
+
+# TOPLEVEL is the name of the toplevel module in your Verilog or VHDL file
+TOPLEVEL = cpu
+
+# MODULE is the basename of the Python test file
+MODULE = test_cpu
+
+# include cocotb's make rules to take care of the simulator setup
+include $(shell cocotb-config --makefiles)/Makefile.sim
+
+
+.PHONY: clean_local
+
+clean_local:
+	rm -rf sim_build __pycache__ results.xml dump.vcd

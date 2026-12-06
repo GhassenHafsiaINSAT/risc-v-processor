@@ -22,6 +22,10 @@ module control (
 
 logic [1:0] alu_op;
 always_comb begin
+alu_source = 1'b0;
+write_back_source = 2'b00;
+pc_source = 1'b0;
+second_add_source = 2'b00;
     case (op)
         // LW
         7'b0000011 : begin
@@ -29,6 +33,8 @@ always_comb begin
             imm_source = 2'b00;
             mem_write = 1'b0;
             alu_op = 2'b00;
+	    alu_source = 1'b1;
+	    write_back_source = 2'b01;
         end
         default: begin
             reg_write = 1'b0;
