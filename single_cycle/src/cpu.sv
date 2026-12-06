@@ -76,8 +76,8 @@ assign f7 = instruction[31:25];
 wire alu_zero;
 wire alu_last_bit;
 // out of control unit
-wire [3:0] alu_control;
-wire [2:0] imm_source;
+wire [2:0] alu_control;
+wire [1:0] imm_source;
 wire mem_write;
 wire reg_write;
 // out muxes wires
