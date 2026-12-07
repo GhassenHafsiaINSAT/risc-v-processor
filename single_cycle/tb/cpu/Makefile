@@ -6,7 +6,6 @@ TOPLEVEL_LANG ?= verilog
 EXTRA_ARGS += --trace --trace-structs
 WAVES = 1
 
-VERILOG_SOURCES += $(PWD)/../../packages/holy_core_pkg.sv
 VERILOG_SOURCES += $(wildcard $(PWD)/../../src/*.sv)
 # use VHDL_SOURCES for VHDL files
 
