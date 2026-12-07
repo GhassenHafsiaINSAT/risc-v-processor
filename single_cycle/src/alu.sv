@@ -5,8 +5,7 @@ module alu (
     input logic [31:0] src2,
     // OUT
     output logic [31:0] alu_result,
-    output logic zero,
-    output logic last_bit
+    output logic zero
 );
 
 always_comb begin
