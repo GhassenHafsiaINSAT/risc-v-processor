@@ -63,3 +63,18 @@ async def and_control_test(dut):
     # Datapath mux sources
     assert dut.alu_source.value == "0"
     assert dut.write_back_source.value == "0"
+
+@cocotb.test()
+async def or_control_test(dut):
+    await set_unknown(dut)
+
+    await Timer(10, units="ns")
+    dut.op.value = 0b0110011 
+    dut.func3.value = 0b110
+    await Timer(1, units="ns")
+    # only thing that changes comp to add / and
+    assert dut.alu_control.value == "011"
+    assert dut.mem_write.value == "0"
+    assert dut.reg_write.value == "1"
+    assert dut.alu_source.value == "0"
+    assert dut.write_back_source.value == "0"
