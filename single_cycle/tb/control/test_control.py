@@ -35,3 +35,15 @@ async def sw_control_test(dut):
     assert dut.imm_source.value == "01"
     assert dut.mem_write.value == "1"
     assert dut.reg_write.value == "0"
+
+@cocotb.test()
+async def add_control_test(dut):
+    await Timer(10, units="ns")
+    dut.op.value = 0b0110011 # R-TYPE
+    dut.func3.value = 0b000
+    await Timer(1, units="ns")
+    assert dut.alu_control.value == "000"
+    assert dut.mem_write.value == "0"
+    assert dut.reg_write.value == "1"
+    assert dut.alu_source.value == "0"
+    assert dut.write_back_source.value == "0"
