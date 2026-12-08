@@ -63,4 +63,17 @@ async def cpu_insrt_test(dut):
     # Check the value of mem[0xC]
     assert binary_to_hex(dut.data_memory.mem[test_address].value) == "DEADBEEF"
 
+    ##################
+    # ADD TEST
+    # lw x19 0x10(x0) (this memory spot contains 0x00000AAA)
+    # add x20 x18 x19
+    ##################
+
+    # Expected result of x18 + x19
+    expected_result = (0xDEADBEEF + 0x00000AAA) & 0xFFFFFFFF
+    await RisingEdge(dut.clk) # lw x19 0x10(x0)
+    assert binary_to_hex(dut.regfile.registers[19].value) == "00000AAA"
+    await RisingEdge(dut.clk) # add x20 x18 x19
+    assert binary_to_hex(dut.regfile.registers[20].value) == hex(expected_result)[2:].upper()
+
 
