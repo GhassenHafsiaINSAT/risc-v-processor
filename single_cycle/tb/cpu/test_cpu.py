@@ -77,3 +77,14 @@ async def cpu_insrt_test(dut):
     assert binary_to_hex(dut.regfile.registers[20].value) == hex(expected_result)[2:].upper()
 
 
+    ##################
+    # AND TEST
+    # and x21 x18 x20 (result shall be 0xDEAD8889)
+    ##################
+
+    # Use last expected result, as this instr uses last op result register
+    expected_result = expected_result & 0xDEADBEEF
+    await RisingEdge(dut.clk) # and x21 x18 x20
+    assert binary_to_hex(dut.regfile.registers[21].value) == "DEAD8889"
+
+
