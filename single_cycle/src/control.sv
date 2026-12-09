@@ -10,7 +10,8 @@ module control (
     output logic mem_write,
     output logic reg_write,
     output logic alu_source,
-    output logic write_back_source
+    output logic write_back_source,
+    output logic pc_source
 );
 
 /**
@@ -18,6 +19,7 @@ module control (
 */
 
 logic [1:0] alu_op;
+logic branch;
 always_comb begin
     case (op)
         // LW
@@ -28,6 +30,7 @@ always_comb begin
             alu_op = 2'b00;
             alu_source = 1'b1; //imm
             write_back_source = 1'b1;
+	    branch = 1'b0; 
         end
 	// SW
         7'b0100011 : begin
@@ -37,21 +40,36 @@ always_comb begin
             alu_op = 2'b00;
             alu_source = 1'b1; //imm
             write_back_source = 1'b1;
+	    branch = 1'b0;
         end
         // R-Type
         7'b0110011 : begin
             reg_write = 1'b1;
-            imm_source = 2'b00; //don't care (no imm)
+            imm_source = 2'b00;
             mem_write = 1'b0;
             alu_op = 2'b10;
-            alu_source = 1'b0; //reg2
-            write_back_source = 1'b0; //alu_result
+            alu_source = 1'b0; 
+            write_back_source = 1'b0;
+	    branch = 1'b0;
+        end
+        // B-type
+        7'b1100011 : begin
+            reg_write = 1'b0;
+            imm_source = 2'b10;
+            alu_source = 1'b0;
+            mem_write = 1'b0;
+            alu_op = 2'b01;
+            write_back_source = 1'b0;
+            branch = 1'b1;
         end
         default: begin
             reg_write = 1'b0;
             imm_source = 2'b00;
+            alu_source = 1'b0;
             mem_write = 1'b0;
             alu_op = 2'b00;
+	    write_back_source = 1'b0;
+	    branch = 1'b0;
         end
     endcase
 end
@@ -70,13 +88,20 @@ always_comb begin
                 // ADD (and later SUB with a different F7)
                 3'b000 : alu_control = 3'b000;
                 3'b111 : alu_control = 3'b010;
-        	3'b110 : alu_control = 3'b011; 
+		3'b110 : alu_control = 3'b011; 
 	        // ALL THE OTHERS
                 default: alu_control = 3'b111;
             endcase
-        end
+	end
+	// BEQ
+        2'b01 : alu_control = 3'b001;
         default: alu_control = 3'b111;
     endcase
 end
-    
+
+/**
+* PC_Source
+*/
+assign pc_source = branch & alu_zero;
+
 endmodule
