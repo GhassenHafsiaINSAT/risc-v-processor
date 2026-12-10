@@ -10,7 +10,7 @@ module control (
     output logic mem_write,
     output logic reg_write,
     output logic alu_source,
-    output logic write_back_source,
+    output logic [1:0] write_back_source,
     output logic pc_source
 );
 
@@ -20,7 +20,17 @@ module control (
 
 logic [1:0] alu_op;
 logic branch;
+logic jump;
+
 always_comb begin
+    reg_write         = 1'b0;
+    imm_source        = 2'b00;
+    mem_write         = 1'b0;
+    alu_op            = 2'b00;
+    alu_source        = 1'b0;
+    write_back_source = 2'b00;
+    branch            = 1'b0;
+    jump              = 1'b0;
     case (op)
         // LW
         7'b0000011 : begin
@@ -29,7 +39,7 @@ always_comb begin
             mem_write = 1'b0;
             alu_op = 2'b00;
             alu_source = 1'b1; //imm
-            write_back_source = 1'b1;
+            write_back_source = 2'b01;
 	    branch = 1'b0; 
         end
 	// SW
@@ -39,7 +49,7 @@ always_comb begin
             mem_write = 1'b1;
             alu_op = 2'b00;
             alu_source = 1'b1; //imm
-            write_back_source = 1'b1;
+            write_back_source = 2'b00;
 	    branch = 1'b0;
         end
         // R-Type
@@ -49,7 +59,7 @@ always_comb begin
             mem_write = 1'b0;
             alu_op = 2'b10;
             alu_source = 1'b0; 
-            write_back_source = 1'b0;
+            write_back_source = 2'b00;
 	    branch = 1'b0;
         end
         // B-type
@@ -59,8 +69,17 @@ always_comb begin
             alu_source = 1'b0;
             mem_write = 1'b0;
             alu_op = 2'b01;
-            write_back_source = 1'b0;
+            write_back_source = 2'b00;
             branch = 1'b1;
+        end
+	// J-type
+        7'b1101111 : begin
+            reg_write = 1'b1;
+            imm_source = 2'b11;
+            mem_write = 1'b0;
+            write_back_source = 2'b10; //pc_+4
+            branch = 1'b1;
+            jump = 1'b1;
         end
         default: begin
             reg_write = 1'b0;
@@ -68,7 +87,7 @@ always_comb begin
             alu_source = 1'b0;
             mem_write = 1'b0;
             alu_op = 2'b00;
-	    write_back_source = 1'b0;
+	    write_back_source = 2'b00;
 	    branch = 1'b0;
         end
     endcase
@@ -102,6 +121,6 @@ end
 /**
 * PC_Source
 */
-assign pc_source = branch & alu_zero;
+assign pc_source = (alu_zero & branch) | jump;
 
 endmodule
