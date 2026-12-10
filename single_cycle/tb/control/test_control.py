@@ -41,14 +41,15 @@ async def sw_control_test(dut):
 @cocotb.test()
 async def add_control_test(dut):
     await Timer(10, units="ns")
-    dut.op.value = 0b0110011 # R-TYPE
+    # R-type
+    dut.op.value = 0b0110011
     dut.func3.value = 0b000
     await Timer(1, units="ns")
     assert dut.alu_control.value == "000"
     assert dut.mem_write.value == "0"
     assert dut.reg_write.value == "1"
     assert dut.alu_source.value == "0"
-    assert dut.write_back_source.value == "0"
+    assert dut.write_back_source.value == "00"
     assert dut.pc_source.value == "0"
 
 @cocotb.test()
@@ -65,7 +66,7 @@ async def and_control_test(dut):
     assert dut.reg_write.value == "1"
     # Datapath mux sources
     assert dut.alu_source.value == "0"
-    assert dut.write_back_source.value == "0"
+    assert dut.write_back_source.value == "00"
     assert dut.pc_source.value == "0"
 
 @cocotb.test()
@@ -81,7 +82,7 @@ async def or_control_test(dut):
     assert dut.mem_write.value == "0"
     assert dut.reg_write.value == "1"
     assert dut.alu_source.value == "0"
-    assert dut.write_back_source.value == "0"
+    assert dut.write_back_source.value == "00"
     assert dut.pc_source.value == "0"
 
 @cocotb.test()
@@ -107,3 +108,19 @@ async def beq_control_test(dut):
     dut.alu_zero.value = 0b1
     await Timer(1, units="ns")
     assert dut.pc_source.value == "1"
+
+@cocotb.test()
+async def jal_control_test(dut):
+    await set_unknown(dut)
+    # TEST CONTROL SIGNALS FOR JAL
+    await Timer(10, units="ns")
+    dut.op.value = 0b1101111 # J-TYPE
+    await Timer(1, units="ns")
+
+    assert dut.imm_source.value == "11"
+    assert dut.mem_write.value == "0"
+    assert dut.reg_write.value == "1"
+    assert dut.branch.value == "0"
+    assert dut.jump.value == "1"
+    assert dut.pc_source.value == "1"
+    assert dut.write_back_source.value == "10"
