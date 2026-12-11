@@ -13,11 +13,11 @@ always_comb begin
     case (imm_source)
         // for I type instructions (load)
         2'b00 : immediate = {{20{raw_src[24]}}, raw_src[24:13]}; 
-       // for S type Instructions (store)
+        // for S type Instructions (store)
         2'b01 : immediate = {{20{raw_src[24]}},raw_src[24:18],raw_src[4:0]};
-	// For B type instructions (branch)
+	      // For B type instructions (branch)
         2'b10 : immediate = {{20{raw_src[24]}},raw_src[0],raw_src[23:18],raw_src[4:1],1'b0};
-	// For J-types
+	      // For J-types
         2'b11 : immediate = {{12{raw_src[24]}}, 
                             raw_src[12:5],
                             raw_src[13],

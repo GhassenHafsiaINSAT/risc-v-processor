@@ -72,14 +72,25 @@ always_comb begin
             write_back_source = 2'b00;
             branch = 1'b1;
         end
-	// J-type
+	      // J-type
         7'b1101111 : begin
             reg_write = 1'b1;
             imm_source = 2'b11;
             mem_write = 1'b0;
             write_back_source = 2'b10; //pc_+4
-            branch = 1'b1;
+            branch = 1'b0;
             jump = 1'b1;
+        end
+        // addi
+        7'b0010011 : begin
+            reg_write = 1'b1;
+            imm_source = 2'b00;
+            mem_write = 1'b0;
+            write_back_source = 2'b00; // source = alu
+            alu_op = 2'b10;
+            alu_source = 1'b1;
+            branch = 1'b0;
+            jump = 1'b0;
         end
         default: begin
             reg_write = 1'b0;
