@@ -12,13 +12,13 @@ module signext (
 always_comb begin
     case (imm_source)
         // for I type instructions (load)
-        2'b000 : immediate = {{20{raw_src[24]}}, raw_src[24:13]}; 
+        3'b000 : immediate = {{20{raw_src[24]}}, raw_src[24:13]}; 
         // for S type Instructions (store)
-        2'b001 : immediate = {{20{raw_src[24]}},raw_src[24:18],raw_src[4:0]};
+        3'b001 : immediate = {{20{raw_src[24]}},raw_src[24:18],raw_src[4:0]};
 	      // For B type instructions (branch)
-        2'b010 : immediate = {{20{raw_src[24]}},raw_src[0],raw_src[23:18],raw_src[4:1],1'b0};
+        3'b010 : immediate = {{20{raw_src[24]}},raw_src[0],raw_src[23:18],raw_src[4:1],1'b0};
 	      // For J-types
-        2'b011 : immediate = {{12{raw_src[24]}}, 
+        3'b011 : immediate = {{12{raw_src[24]}}, 
                             raw_src[12:5],
                             raw_src[13],
                             raw_src[23:14],
