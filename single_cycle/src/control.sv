@@ -44,7 +44,7 @@ always_comb begin
             write_back_source = 2'b01;
 	    branch = 1'b0; 
         end
-	// SW
+	    // SW
         7'b0100011 : begin
             reg_write = 1'b0;
             imm_source = 3'b001;
@@ -131,9 +131,14 @@ always_comb begin
             case (func3)
                 // ADD (and later SUB with a different F7)
                 3'b000 : alu_control = 3'b000;
+                // AND
                 3'b111 : alu_control = 3'b010;
-		3'b110 : alu_control = 3'b011; 
+                // OR
+                3'b110 : alu_control = 3'b011; 
+                // SLTI
                 3'b010 : alu_control = 3'b101;
+                // SLTIU
+                3'b011 : alu_control = 3'b111;
 	        // ALL THE OTHERS
                 default: alu_control = 3'b111;
             endcase
