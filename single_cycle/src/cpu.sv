@@ -9,15 +9,21 @@ module cpu (
 
 reg [31:0] pc;
 logic [31:0] pc_next;
-logic [31:0] pc_target;
+logic [31:0] pc_plus_second_add;
 logic [31:0] pc_plus_four;
-assign pc_target = pc + immediate;
 assign pc_plus_four = pc + 4;
 
 always_comb begin : pc_select
     case (pc_source)
-        1'b1 : pc_next = pc_target;
+        1'b1 : pc_next = pc_plus_second_add;
         default: pc_next = pc_plus_four;
+    endcase
+end
+
+always_comb begin : second_add_select
+    case (second_add_source)
+        1'b0 : pc_plus_second_add = pc + immediate;
+        1'b1 : pc_plus_second_add = immediate;
     endcase
 end
 
@@ -63,13 +69,14 @@ assign f3 = instruction[14:12];
 wire alu_zero;
 // out of control unit
 wire [2:0] alu_control;
-wire [1:0] imm_source;
+wire [2:0] imm_source;
 wire mem_write;
 wire reg_write;
 // out muxes wires
 wire alu_source;
 wire [1:0] write_back_source;
 wire pc_source;
+wire second_add_source;
 
 control control_unit(
     .op(op),
@@ -85,7 +92,8 @@ control control_unit(
     // muxes out
     .alu_source(alu_source),
     .write_back_source(write_back_source),
-    .pc_source(pc_source)
+    .pc_source(pc_source),
+    .second_add_source(second_add_source)
 );
 
 /**
@@ -106,9 +114,10 @@ wire [31:0] mem_read;
 logic [31:0] write_back_data;
 always_comb begin : write_back_source_select
     case (write_back_source)
-	2'b00: write_back_data = alu_result;
+	      2'b00: write_back_data = alu_result;
         2'b01: write_back_data = mem_read;
-        2'b10: write_back_data = pc_plus_four; // NEW !
+        2'b10: write_back_data = pc_plus_four;
+        2'b11: write_back_data = pc_plus_second_add;
         default: write_back_data = 32'b0;
     endcase
 end
