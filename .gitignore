@@ -18,3 +18,4 @@ build/
 sim_build/
 results.xml
 
+.vscode/
