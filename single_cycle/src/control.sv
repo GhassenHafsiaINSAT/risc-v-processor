@@ -37,7 +37,7 @@ always_comb begin
         // LW
         7'b0000011 : begin
             reg_write = 1'b1;
-            imm_source = 2'b000;
+            imm_source = 3'b000;
             mem_write = 1'b0;
             alu_op = 2'b00;
             alu_source = 1'b1; //imm
@@ -47,7 +47,7 @@ always_comb begin
 	// SW
         7'b0100011 : begin
             reg_write = 1'b0;
-            imm_source = 2'b001;
+            imm_source = 3'b001;
             mem_write = 1'b1;
             alu_op = 2'b00;
             alu_source = 1'b1; //imm
@@ -57,7 +57,7 @@ always_comb begin
         // R-Type
         7'b0110011 : begin
             reg_write = 1'b1;
-            imm_source = 2'b000;
+            imm_source = 3'b000;
             mem_write = 1'b0;
             alu_op = 2'b10;
             alu_source = 1'b0; 
@@ -67,7 +67,7 @@ always_comb begin
         // B-type
         7'b1100011 : begin
             reg_write = 1'b0;
-            imm_source = 2'b010;
+            imm_source = 3'b010;
             alu_source = 1'b0;
             mem_write = 1'b0;
             alu_op = 2'b01;
@@ -77,7 +77,7 @@ always_comb begin
 	      // J-type
         7'b1101111 : begin
             reg_write = 1'b1;
-            imm_source = 2'b011;
+            imm_source = 3'b011;
             mem_write = 1'b0;
             write_back_source = 2'b10; //pc_+4
             branch = 1'b0;
@@ -86,7 +86,7 @@ always_comb begin
         // addi
         7'b0010011 : begin
             reg_write = 1'b1;
-            imm_source = 2'b000;
+            imm_source = 3'b000;
             mem_write = 1'b0;
             write_back_source = 2'b00; // source = alu
             alu_op = 2'b10;
@@ -108,7 +108,7 @@ always_comb begin
         end
         default: begin
             reg_write = 1'b0;
-            imm_source = 2'b000;
+            imm_source = 3'b000;
             alu_source = 1'b0;
             mem_write = 1'b0;
             alu_op = 2'b00;
@@ -133,6 +133,7 @@ always_comb begin
                 3'b000 : alu_control = 3'b000;
                 3'b111 : alu_control = 3'b010;
 		3'b110 : alu_control = 3'b011; 
+                3'b010 : alu_control = 3'b101;
 	        // ALL THE OTHERS
                 default: alu_control = 3'b111;
             endcase
