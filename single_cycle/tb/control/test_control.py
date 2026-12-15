@@ -19,7 +19,7 @@ async def lw_control_test(dut):
     await Timer(1, units="ns")
     dut.op.value = 0b0000011
     await Timer(1, units="ns")
-    assert dut.alu_control.value == "000"
+    assert dut.alu_control.value == "0000"
     assert dut.imm_source.value == "000"
     assert dut.mem_write.value == "0"
     assert dut.reg_write.value == "1"
@@ -32,7 +32,7 @@ async def sw_control_test(dut):
     await Timer(10, units="ns")
     dut.op.value = 0b0100011 
     await Timer(1, units="ns")
-    assert dut.alu_control.value == "000"
+    assert dut.alu_control.value == "0000"
     assert dut.imm_source.value == "001"
     assert dut.mem_write.value == "1"
     assert dut.reg_write.value == "0"
@@ -45,7 +45,7 @@ async def add_control_test(dut):
     dut.op.value = 0b0110011
     dut.func3.value = 0b000
     await Timer(1, units="ns")
-    assert dut.alu_control.value == "000"
+    assert dut.alu_control.value == "0000"
     assert dut.mem_write.value == "0"
     assert dut.reg_write.value == "1"
     assert dut.alu_source.value == "0"
@@ -61,7 +61,7 @@ async def and_control_test(dut):
     # Watch out ! F3 is important here and now !
     dut.func3.value = 0b111
     await Timer(1, units="ns")
-    assert dut.alu_control.value == "010"
+    assert dut.alu_control.value == "0010"
     assert dut.mem_write.value == "0"
     assert dut.reg_write.value == "1"
     # Datapath mux sources
@@ -78,7 +78,7 @@ async def or_control_test(dut):
     dut.func3.value = 0b110
     await Timer(1, units="ns")
     # only thing that changes comp to add / and
-    assert dut.alu_control.value == "011"
+    assert dut.alu_control.value == "0011"
     assert dut.mem_write.value == "0"
     assert dut.reg_write.value == "1"
     assert dut.alu_source.value == "0"
@@ -96,7 +96,7 @@ async def beq_control_test(dut):
     await Timer(1, units="ns")
 
     assert dut.imm_source.value == "010"
-    assert dut.alu_control.value == "001"
+    assert dut.alu_control.value == "0001"
     assert dut.mem_write.value == "0"
     assert dut.reg_write.value == "0"
     assert dut.alu_source.value == "0"
@@ -136,7 +136,7 @@ async def addi_control_test(dut):
     await Timer(1, units="ns")
 
     # Logic block controls
-    assert dut.alu_control.value == "000" # we seek to add
+    assert dut.alu_control.value == "0000" # we seek to add
     assert dut.imm_source.value == "000"
     assert dut.mem_write.value == "0"
     assert dut.reg_write.value == "1"
@@ -172,7 +172,7 @@ async def slti_control_test(dut):
     await Timer(1, units="ns")
 
     # Logic block controls
-    assert dut.alu_control.value == "101"
+    assert dut.alu_control.value == "0101"
     assert dut.imm_source.value == "000"
     assert dut.mem_write.value == "0"
     assert dut.reg_write.value == "1"
@@ -191,7 +191,7 @@ async def sltiu_control_test(dut):
     await Timer(1, units="ns")
 
     # Logic block controls
-    assert dut.alu_control.value == "111"
+    assert dut.alu_control.value == "0111"
     assert dut.imm_source.value == "000"
     assert dut.mem_write.value == "0"
     assert dut.reg_write.value == "1"
@@ -199,3 +199,24 @@ async def sltiu_control_test(dut):
     assert dut.alu_source.value == "1"
     assert dut.write_back_source.value == "00"
     assert dut.pc_source.value == "0"
+
+
+@cocotb.test()
+async def xori_control_test(dut):
+    await set_unknown(dut)
+    # TEST CONTROL SIGNALS FOR XORI
+    await Timer(10, units="ns")
+    dut.op.value = 0b0010011 # I-TYPE (alu)
+    dut.func3.value = 0b100 # xori
+    await Timer(1, units="ns")
+
+    # Logic block controls
+    assert dut.alu_control.value == "1000"
+    assert dut.imm_source.value == "000"
+    assert dut.mem_write.value == "0"
+    assert dut.reg_write.value == "1"
+    # Datapath mux sources
+    assert dut.alu_source.value == "1"
+    assert dut.write_back_source.value == "00"
+    assert dut.pc_source.value == "0"
+
