@@ -326,3 +326,37 @@ async def cpu_insrt_test(dut):
     assert dut.reg_write.value == "0" 
     await RisingEdge(dut.clk) # invalid op test
     assert binary_to_hex(dut.regfile.registers[19].value) == "FFFFEEF0"
+
+    ##################
+    # 0049DA13  //SRLI TEST START :   srli x20 x19 0x4    | x20 <= 0FFFFEEF
+    # 0249DA13  //                    invalid op test     | NO CHANGE ! (wrong "F7" for SR)
+    ##################
+    print("\n\nTESTING SRLI\n\n")
+
+    # Check test's init state
+    assert binary_to_hex(dut.instruction.value) == "0049DA13"
+
+    await RisingEdge(dut.clk) # srli x20 x19 0x4
+    assert binary_to_hex(dut.regfile.registers[20].value) == "0FFFFEEF"
+
+    # the op is invalid ! reg_write should be 0 in order not to alter CPU state
+    assert dut.reg_write.value == "0" 
+    await RisingEdge(dut.clk) # invalid op test
+    assert binary_to_hex(dut.regfile.registers[20].value) == "0FFFFEEF"
+
+    ##################
+    # 404ADA93  //SRAI TEST START :   srai x21 x21 0x4    | x21 <= FFFFFFEE
+    # 424ADA93  //                    invalid op test     | NO CHANGE ! (wrong "F7" for SR)
+    ##################
+    print("\n\nTESTING SRAI\n\n")
+
+    # Check test's init state
+    assert binary_to_hex(dut.instruction.value) == "404ADA93"
+
+    await RisingEdge(dut.clk) # srai x21 x21 0x4
+    assert binary_to_hex(dut.regfile.registers[21].value) == "FFFFFFEE"
+
+    # the op is invalid ! reg_write should be 0 in order not to alter CPU state
+    assert dut.reg_write.value == "0" 
+    await RisingEdge(dut.clk) # invalid op test
+    assert binary_to_hex(dut.regfile.registers[21].value) == "FFFFFFEE"

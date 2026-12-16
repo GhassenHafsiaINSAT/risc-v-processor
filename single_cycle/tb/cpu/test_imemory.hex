@@ -38,3 +38,7 @@ FFFAF993  //                    andi x19 x21 0xFFF  | x19 <= FFFFFEEF
 000AFA13  //                    andi x20 x21 0x000  | x20 <= 00000000
 00499993  //SLLI TEST START :   slli x19 x19 0x4    | x19 <= FFFFEEF0
 02499993  //                    invalid op test     | NO CHANGE ! (wrong "F7" for SL)
+0049DA13  //SRLI TEST START :   srli x20 x19 0x4    | x20 <= 0FFFFEEF
+0249DA13  //                    invalid op test     | NO CHANGE ! (wrong "F7" for SR)
+404ADA93  //SRAI TEST START :   srai x21 x21 0x4    | x21 <= FFFFFFEE
+424ADA93  //                    invalid op test     | NO CHANGE ! (wrong "F7" for SR)
