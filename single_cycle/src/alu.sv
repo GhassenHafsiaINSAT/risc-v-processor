@@ -8,6 +8,8 @@ module alu (
     output logic zero
 );
 
+wire [4:0] shamt = src2[4:0];
+
 always_comb begin
     case (alu_control)
 	      // ADD
@@ -25,7 +27,11 @@ always_comb begin
         // XOR
         4'b1000 : alu_result = src1 ^ src2;
         // SLLI
-        4'b1001 : alu_result = src1 << src2;
+        4'b1001 : alu_result = src1 << shamt;
+        // SRLI
+        4'b1010 : alu_result = src1 >> shamt;
+        // SRAI
+        4'b1011 : alu_result = $signed(src1) >>> shamt;
         default: alu_result = 32'b0;
     endcase
 end

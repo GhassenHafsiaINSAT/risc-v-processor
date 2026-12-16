@@ -89,6 +89,9 @@ always_comb begin
             if(func3 == 3'b001)begin
                 reg_write = (func7 == 7'b0000000) ? 1'b1 : 1'b0;
             end
+            if (func3 == 3'b101) begin
+              reg_write =  (func7 == 7'b0000000 || func7 == 7'b0100000) ? 1'b1 : 1'b0;
+            end
             imm_source = 3'b000;
             mem_write = 1'b0;
             write_back_source = 2'b00; // source = alu
@@ -146,8 +149,16 @@ always_comb begin
                 3'b100 : alu_control = 4'b1000;
                 // SLLI
                 3'b001 : alu_control = 4'b1001;
-	        // ALL THE OTHERS
-                default: alu_control = 4'b0111;
+                // SRLI
+                3'b101 : begin
+                  case (func7)
+                    7'b0000000 : alu_control = 4'b1010;
+                    7'b0100000 : alu_control = 4'b1011;
+                    default : alu_control = 4'b1111;
+                  endcase
+                end
+                // ALL THE OTHERS
+                default: alu_control = 4'b1111;
             endcase
 	end
 	// BEQ
