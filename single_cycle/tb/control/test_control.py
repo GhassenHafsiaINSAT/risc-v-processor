@@ -44,8 +44,27 @@ async def add_control_test(dut):
     # R-type
     dut.op.value = 0b0110011
     dut.func3.value = 0b000
+    dut.func7.value = 0b0000000
     await Timer(1, units="ns")
+
     assert dut.alu_control.value == "0000"
+    assert dut.mem_write.value == "0"
+    assert dut.reg_write.value == "1"
+    assert dut.alu_source.value == "0"
+    assert dut.write_back_source.value == "00"
+    assert dut.pc_source.value == "0"
+
+@cocotb.test()
+async def sub_control_test(dut):
+    await set_unknown(dut)
+    # TEST CONTROL SIGNALS FOR SUB
+    await Timer(10, units="ns")
+    dut.op.value = 0b0110011 # R-TYPE
+    dut.func3.value = 0b000 # add, sub
+    dut.func7.value = 0b0100000 # sub
+    await Timer(1, units="ns")
+
+    assert dut.alu_control.value == "0001"
     assert dut.mem_write.value == "0"
     assert dut.reg_write.value == "1"
     assert dut.alu_source.value == "0"
