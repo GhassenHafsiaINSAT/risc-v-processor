@@ -79,13 +79,14 @@ wire alu_source;
 wire [1:0] write_back_source;
 wire pc_source;
 wire second_add_source;
+logic alu_last_bit;
 
 control control_unit(
     .op(op),
     .func3(f3),
     .func7(f7), // we still don't use f7 (YET)
     .alu_zero(alu_zero),
-
+    .alu_last_bit(alu_last_bit),
     // OUT
     .alu_control(alu_control),
     .imm_source(imm_source),
@@ -172,7 +173,8 @@ alu alu_inst(
     .src1(read_reg1),
     .src2(alu_src2),
     .alu_result(alu_result),
-    .zero(alu_zero)
+    .zero(alu_zero),
+    .last_bit(alu_last_bit)
 );
 
 /**
